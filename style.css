@@ -4,9 +4,11 @@
     --fundo-card: #1C1C1C;
     --texto: #FFFFFF;
     --texto-secundario: #B3B3B3;
-    --destaque: #FF8A2B;      /* laranja */
+    --destaque: #FF8A2B;    
     --texto-no-destaque: #111111;
     --borda: #3A3A3A;
+    --raio: 12px;            
+    --raio-pilula: 999px;     
 }
 
 body.tema-claro {
@@ -168,15 +170,35 @@ img {
 }
 
 .botoes {
-    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
 }
 
-.botoes a {
+
+.botao {
     display: inline-block;
     border: 1px solid var(--destaque);
-    padding: 10px 15px;
-    margin: 0 10px 10px 0;
+    border-radius: var(--raio-pilula);
+    padding: 10px 20px;
+    color: var(--destaque);
     text-decoration: none;
+    font-weight: bold;
+}
+
+.botao:hover {
+    background-color: var(--fundo-card);
+}
+
+.botao-principal {
+    background-color: var(--destaque);
+    color: var(--texto-no-destaque);
+}
+
+.botao-principal:hover {
+    background-color: var(--destaque);
+    opacity: 0.85;
 }
 
 /* ---- Carrossel ---- */
@@ -185,7 +207,6 @@ img {
     padding: 10px;
 }
 
-/* Só o slide com a classe "ativo" fica visível */
 .slide {
     display: none;
     width: 100%;
