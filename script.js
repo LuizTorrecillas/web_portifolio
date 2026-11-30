@@ -15,7 +15,7 @@ if (botaoTema) {
 var tamanhoFonte = 16; // tamanho inicial em pixels
 
 function aplicarTamanho() {
-    document.body.style.fontSize = tamanhoFonte + "px";
+    document.documentElement.style.fontSize = tamanhoFonte + "px";
 }
 
 var botaoAumentar = document.getElementById("btn-aumentar");
@@ -149,3 +149,4 @@ if (formLogin) {
         }
     });
 }
+
