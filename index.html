@@ -14,9 +14,6 @@
     <!--BARRA DE ACESSIBILIDADE-->
     <div class="barra-acessibilidade">
         <span>Acessibilidade:</span>
-        <button type="button" id="btn-tema" aria-pressed="false">
-            Modo claro / escuro
-        </button>
         <button type="button" id="btn-aumentar">A+ Aumentar fonte</button>
         <button type="button" id="btn-diminuir">A- Diminuir fonte</button>
         <button type="button" id="btn-normal">Tamanho normal</button>
@@ -32,6 +29,12 @@
                 <li><a href="#habilidades">Habilidades</a></li>
                 <li><a href="#contato">Contato</a></li>
                 <li><a href="login.html">Login</a></li>
+                <li>
+                    <button type="button" id="btn-tema" class="botao-tema"
+                            aria-pressed="false" aria-label="Alternar modo claro e escuro">
+                        <span class="icone-tema" aria-hidden="true"></span>
+                    </button>
+                </li>
             </ul>
         </nav>
     </header>
@@ -41,10 +44,10 @@
         <!-- ===== HERO (APRESENTAÇÃO) ===== -->
         <section class="hero">
             <div class="hero-texto">
-                <p class="selo">Disponível para estágio - Brasília-DF</p>
-                <h2>Luiz Torrecillas</h2>
+                <p class="selo">Disponível para estágio · Brasília-DF</p>
+                <h2 class="hero-nome">Luiz Torrecillas</h2>
                 <p class="subtitulo">
-                    Estudante de Ciência da Computação no UniCEUB - desenvolvimento,
+                    Estudante de Ciência da Computação no UniCEUB — desenvolvimento,
                     dados e automação.
                 </p>
                 <p>
