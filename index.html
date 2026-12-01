@@ -68,12 +68,21 @@
 
         <!-- ===== CARROSSEL DE IMAGENS ===== -->
         <section id="carrossel-secao">
-            <h2>Destaques</h2>
+            <h2>Formação</h2>
 
             <div class="carrossel">
-                <img src="assets/sistema_agendamentos.png" alt="Estrutura de pastas do Sistema de Agendamento para Clínicas" class="slide ativo">
-                <img src="assets/excel_imagem.png" alt="Planilha de vendas usada no Sistema de Indicadores e KPIs" class="slide">
-                <img src="assets/git_imagem.png" alt="Logotipo do Git" class="slide">
+                <figure class="slide ativo">
+                    <img src="assets/logo_alura.jpg" alt="Logotipo da Alura">
+                    <figcaption>Alura — Python, HTML/CSS, Linux e Lógica de Programação</figcaption>
+                </figure>
+                <figure class="slide">
+                    <img src="assets/logo_oracle.jpg" alt="Ilustração com o logotipo da Oracle">
+                    <figcaption>Oracle — SQL</figcaption>
+                </figure>
+                <figure class="slide">
+                    <img src="assets/logo_ceub.jpg" alt="Logotipo do CEUB">
+                    <figcaption>UniCEUB — Ciência da Computação</figcaption>
+                </figure>
                 
 
                 <div class="carrossel-controles">
@@ -89,7 +98,6 @@
         <section id="projetos">
             <h2>Meus projetos</h2>
 
-            <!-- Filtros em pílula (layout do Figma) -->
             <div class="filtros" role="group" aria-label="Filtrar projetos por tecnologia">
                 <button type="button" class="filtro ativo" data-filtro="" aria-pressed="true">Todas</button>
                 <button type="button" class="filtro" data-filtro="python" aria-pressed="false">Python</button>
@@ -98,7 +106,6 @@
                 <button type="button" class="filtro" data-filtro="modelagem" aria-pressed="false">Modelagem</button>
             </div>
 
-            <!-- Requisito do trabalho: aba de pesquisa -->
             <div class="busca">
                 <label for="campo-busca">Pesquisar projeto</label>
                 <input type="search" id="campo-busca" placeholder="Ex.: Python, Excel, SQL...">
