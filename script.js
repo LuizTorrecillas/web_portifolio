@@ -95,24 +95,50 @@ if (botaoAnterior) {
 var campoBusca = document.getElementById("campo-busca");
 var projetos = document.querySelectorAll(".projeto");
 var resultadoBusca = document.getElementById("resultado-busca");
+var botoesFiltro = document.querySelectorAll(".filtro");
+var filtroAtual = "";   // "" = Todas
+
+// Um card aparece só se combinar com a busca E com o filtro escolhido
+function filtrarProjetos() {
+    var termo = campoBusca ? campoBusca.value.toLowerCase() : "";
+    var encontrados = 0;
+
+    for (var i = 0; i < projetos.length; i++) {
+        var textoDoCard = projetos[i].textContent.toLowerCase();
+
+        var passaBusca = textoDoCard.indexOf(termo) !== -1;
+        var passaFiltro = textoDoCard.indexOf(filtroAtual) !== -1;
+
+        if (passaBusca && passaFiltro) {
+            projetos[i].classList.remove("escondido");
+            encontrados = encontrados + 1;
+        } else {
+            projetos[i].classList.add("escondido");
+        }
+    }
+
+    if (resultadoBusca) {
+        resultadoBusca.textContent = encontrados + " projeto(s) encontrado(s)";
+    }
+}
 
 if (campoBusca) {
-    campoBusca.addEventListener("input", function () {
-        var termo = campoBusca.value.toLowerCase();
-        var encontrados = 0;
+    campoBusca.addEventListener("input", filtrarProjetos);
+}
 
-        for (var i = 0; i < projetos.length; i++) {
-            var textoDoCard = projetos[i].textContent.toLowerCase();
-
-            if (textoDoCard.indexOf(termo) !== -1) {
-                projetos[i].classList.remove("escondido");
-                encontrados = encontrados + 1;
-            } else {
-                projetos[i].classList.add("escondido");
-            }
+for (var f = 0; f < botoesFiltro.length; f++) {
+    botoesFiltro[f].addEventListener("click", function () {
+        // desmarca todos os filtros...
+        for (var j = 0; j < botoesFiltro.length; j++) {
+            botoesFiltro[j].classList.remove("ativo");
+            botoesFiltro[j].setAttribute("aria-pressed", "false");
         }
+        // ...e marca só o clicado ("this" é o botão que recebeu o clique)
+        this.classList.add("ativo");
+        this.setAttribute("aria-pressed", "true");
 
-        resultadoBusca.textContent = encontrados + " projeto(s) encontrado(s)";
+        filtroAtual = this.getAttribute("data-filtro");
+        filtrarProjetos();
     });
 }
 

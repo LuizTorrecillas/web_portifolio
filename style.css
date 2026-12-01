@@ -273,6 +273,34 @@ img {
     cursor: pointer;
 }
 
+/* ---- Filtros em pílula ---- */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filtro {
+    background-color: transparent;
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-pilula);
+    padding: 6px 16px;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.filtro:hover {
+    border-color: var(--destaque);
+}
+
+.filtro.ativo {
+    background-color: var(--destaque);
+    border-color: var(--destaque);
+    color: var(--texto-no-destaque);
+}
+
 /* ---- Busca ---- */
 .busca {
     margin-bottom: 20px;
