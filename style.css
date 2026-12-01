@@ -76,26 +76,29 @@ textarea:focus {
     background-color: transparent;
     color: var(--texto);
     border: 1px solid var(--borda);
-    padding: 5px 10px;
+    border-radius: var(--raio-pilula);
+    padding: 5px 12px;
     margin-left: 5px;
-    font-size: inherit;     
+    font-size: inherit;
     cursor: pointer;
 }
 
 /* ---- Estrutura geral ---- */
 section {
-    padding: 40px 20px;
-    max-width: 900px;
+    padding: 60px 20px;
+    max-width: 1000px;
     margin: 0 auto;
     border-bottom: 1px solid var(--borda);
 }
 
 h2 {
     color: var(--destaque);
+    font-size: 1.75rem;
     margin-bottom: 20px;
 }
 
 h3 {
+    font-size: 1.15rem;
     margin-bottom: 10px;
 }
 
@@ -244,12 +247,14 @@ img {
 /* ---- Carrossel ---- */
 .carrossel {
     border: 1px solid var(--borda);
+    border-radius: var(--raio);
     padding: 10px;
 }
 
 .slide {
     display: none;
     width: 100%;
+    border-radius: 8px;
 }
 
 .slide.ativo {
@@ -268,8 +273,9 @@ img {
     background-color: var(--destaque);
     color: var(--texto-no-destaque);
     border: none;
-    padding: 8px 15px;
-    font-size: inherit;   
+    border-radius: var(--raio-pilula);
+    padding: 8px 18px;
+    font-size: inherit;
     cursor: pointer;
 }
 
@@ -422,21 +428,24 @@ label {
 input,
 textarea {
     width: 100%;
-    padding: 8px;
+    padding: 10px;
     background-color: var(--fundo);
     color: var(--texto);
     border: 1px solid var(--borda);
-    font-family: inherit;   
-    font-size: inherit;     
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: inherit;
 }
 
 button[type="submit"] {
     margin-top: 15px;
-    padding: 10px 15px;
+    padding: 10px 20px;
     background-color: var(--destaque);
     color: var(--texto-no-destaque);
     border: none;
-    font-size: inherit;     
+    border-radius: var(--raio-pilula);
+    font-size: inherit;
+    font-weight: bold;
     cursor: pointer;
 }
 
@@ -459,7 +468,34 @@ button[type="submit"] {
 /* ---- Rodapé ---- */
 .rodape {
     text-align: center;
-    padding: 20px;
+    padding: 30px 20px;
     font-size: 0.875rem;
     color: var(--texto-secundario);
+}
+
+.rodape-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* ---- Celular ---- */
+@media (max-width: 600px) {
+    .hero {
+        flex-direction: column-reverse;   /* foto em cima do texto */
+        text-align: center;
+    }
+
+    .botoes {
+        justify-content: center;
+    }
+
+    .hero-nome {
+        font-size: 2.25rem;
+    }
+
+    .foto-perfil {
+        width: 160px;
+        height: 160px;
+    }
 }
